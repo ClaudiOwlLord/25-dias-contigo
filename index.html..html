@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#4b1826">
+<title>25 días contigo ❤️</title>
+<style>
+:root{
+  --wine:#551d2d;--wine2:#7b3448;--cream:#fff8ec;--paper:#f5ead8;
+  --green:#24483d;--gold:#c49a55;--ink:#382a2a;--muted:#806d65;
+  --shadow:0 14px 35px rgba(44,20,25,.14);
+}
+*{box-sizing:border-box}
+body{
+ margin:0;color:var(--ink);font-family:Georgia,"Times New Roman",serif;
+ background:radial-gradient(ellipse at top,#fff9ee 0,#f1e4d5 55%,#e8d8c8 100%);
+ min-height:100vh;
+}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;
+ background-image:radial-gradient(var(--gold) .7px,transparent .7px);background-size:19px 19px}
+header{position:relative;text-align:center;padding:55px 20px 32px;overflow:hidden;background:linear-gradient(135deg,#401725,#67283a 65%,#24483d);color:#fff8ec}
+header:after{content:"✦  ✧  ✦  ✧  ✦";display:block;color:#d8b879;letter-spacing:18px;margin-top:23px;font-size:17px}
+.eyebrow{font:600 11px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#e5c995}
+h1{font-size:clamp(38px,8vw,68px);font-weight:400;margin:12px 0 8px;line-height:1}
+.subtitle{font-style:italic;font-size:18px;color:#f4dfc3;margin:0 auto;max-width:540px;line-height:1.5}
+.intro{max-width:680px;margin:28px auto 0;padding:0 20px;text-align:center;line-height:1.7;color:#fff0df;font-size:15px}
+main{max-width:1080px;margin:0 auto;padding:36px 20px 70px}
+.section-heading{text-align:center;margin:0 0 25px}
+.section-heading h2{font-size:28px;font-weight:400;color:var(--wine);margin:0 0 7px}
+.section-heading p{font:13px Arial,sans-serif;color:var(--muted);margin:0}
+.progress-wrap{max-width:440px;margin:0 auto 30px}
+.progress-label{display:flex;justify-content:space-between;font:11px Arial,sans-serif;color:var(--muted);margin-bottom:8px}
+.progress{height:6px;background:#e3d3c0;border-radius:99px;overflow:hidden}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--wine2),var(--gold));transition:width .3s}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.day{
+ position:relative;min-height:150px;border:1px solid rgba(196,154,85,.55);border-radius:13px;
+ background:linear-gradient(145deg,#fffaf1,#f0e2ce);box-shadow:var(--shadow);
+ padding:15px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ cursor:pointer;transition:transform .2s,box-shadow .2s;text-align:center;color:var(--wine);
+}
+.day:hover:not(:disabled){transform:translateY(-4px);box-shadow:0 18px 32px rgba(44,20,25,.2)}
+.day:disabled{cursor:not-allowed;opacity:.58;filter:saturate(.65)}
+.day .number{font:11px Arial,sans-serif;letter-spacing:2px;color:var(--muted)}
+.day .symbol{font-size:30px;margin:8px 0}
+.day .teaser{font-size:14px;line-height:1.25}
+.day .lock{position:absolute;right:10px;top:9px;font-size:12px}
+.day.opened{background:linear-gradient(145deg,#fffaf1,#e8d7bc);border-color:var(--gold)}
+.day.coupon{background:linear-gradient(145deg,#f8eee2,#ead5c9)}
+.note{margin:28px auto 0;max-width:650px;text-align:center;font-style:italic;color:var(--muted);line-height:1.6}
+footer{text-align:center;padding:25px 15px 42px;color:var(--muted);font-size:13px}
+footer strong{color:var(--wine);font-weight:400}
+.modal{display:none;position:fixed;inset:0;background:rgba(28,13,18,.72);z-index:5;padding:18px;align-items:center;justify-content:center}
+.modal.show{display:flex}
+.modal-card{position:relative;width:min(560px,100%);max-height:90vh;overflow:auto;background:var(--cream);border:1px solid var(--gold);border-radius:18px;padding:30px;box-shadow:0 25px 80px #170b0c88}
+.close{position:absolute;right:15px;top:12px;border:0;background:none;font-size:26px;color:var(--wine);cursor:pointer}
+.modal-kicker{font:11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--wine2)}
+.modal h2{font-size:32px;font-weight:400;color:var(--wine);margin:9px 30px 15px 0}
+.modal-body{font-size:16px;line-height:1.75;white-space:pre-line}
+.memory-photo{display:block;width:100%;max-height:290px;object-fit:cover;border-radius:10px;margin:18px 0;background:#eadfce}
+.placeholder{border:1px dashed #bd9c78;border-radius:10px;padding:20px;text-align:center;color:#8a705d;background:#f8efe2;margin:18px 0;font:13px Arial,sans-serif}
+.action{display:inline-block;margin-top:18px;background:var(--wine);color:#fff8ec;border:0;border-radius:99px;padding:12px 20px;font:13px Arial,sans-serif;cursor:pointer}
+.action:disabled{background:#8c817b;cursor:default}
+.coupon-stamp{display:inline-block;margin-top:15px;border:1px dashed var(--wine2);padding:8px 14px;color:var(--wine2);font:11px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;transform:rotate(-2deg)}
+.smallprint{font:11px Arial,sans-serif;color:var(--muted);margin-top:16px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.day{min-height:132px}}
+@media(max-width:420px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.day{min-height:125px}.modal-card{padding:25px 21px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Una pequeña colección de nosotros</div>
+  <h1>25 días contigo</h1>
+  <p class="subtitle">Veinticinco ventanitas, muchos recuerdos y un montón de futuros por vivir.</p>
+  <p class="intro">Cada día guarda algo: una memoria, una canción, unas palabras o una experiencia que todavía nos espera. Abre una ventanita al día. ❤️</p>
+</header>
+
+<main>
+  <div class="section-heading">
+    <h2>Nuestro diciembre</h2>
+    <p>Una sorpresa nueva cada día, del 1 al 25.</p>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>VENTANITAS DESCUBIERTAS</span><span id="progressText">0 / 25</span></div>
+    <div class="progress"><span id="progressBar"></span></div>
+  </div>
+  <section class="grid" id="calendar" aria-label="Calendario de Adviento"></section>
+  <p class="note">“Te amaré eternamente… para siempre.”<br>Y que cada día nos encuentre eligiéndonos otra vez.</p>
+</main>
+<footer>Hecho con cariño, para <strong>seguir escribiendo nuestra historia</strong>. ✦</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <article class="modal-card">
+    <button class="close" id="closeModal" aria-label="Cerrar">×</button>
+    <div class="modal-kicker" id="modalKicker">DÍA 1 · 1 DE DICIEMBRE</div>
+    <h2 id="modalTitle"></h2>
+    <div class="modal-body" id="modalBody"></div>
+    <div id="modalExtra"></div>
+    <div id="modalAction"></div>
+  </article>
+</div>
+
+<script>
+/* ==========================================================
+   PERSONALIZA AQUÍ:
+   - Cambia títulos y mensajes dentro de los 25 objetos.
+   - Para una foto, pega su enlace en "image".
+   - Para una canción, pega un enlace de Spotify/YouTube en "link".
+   - Los cupones tienen type: "coupon". Los demás usan "memory".
+   - El calendario usa el año 2026. Cambia YEAR si lo necesitas.
+   ========================================================== */
+const YEAR = 2026;
+
+const surprises = [
+  { day:1, type:"memory", icon:"📷", title:"Nuestra primera foto", teaser:"El comienzo de un recuerdo", body:"Aquí va nuestra primera foto juntos. Escribe debajo dónde fue, qué recuerdas de ese día y qué sentiste al verla por primera vez.", image:"", imageAlt:"Nuestra primera foto juntos" },
+  { day:2, type:"song", icon:"🎶", title:"Nuestra canción", teaser:"Dale play a este recuerdo", body:"Esta canción ya tiene un pedacito de nosotros. Puedes contar aquí por qué la elegiste y qué parte te recuerda a mí.", link:"" },
+  { day:3, type:"letter", icon:"💌", title:"Una carta pequeñita", teaser:"Algo que quiero decirte", body:"Quiero que sepas que me encanta compartir la vida contigo. Gracias por cada risa, cada conversación y cada momento en el que hacemos que lo cotidiano se vuelva especial." },
+  { day:4, type:"memory", icon:"🧸", title:"Un recuerdo favorito", teaser:"Un día que guardo con cariño", body:"Escribe aquí un recuerdo que siempre te haga sonreír. ¿Qué pasó? ¿Qué detalle pequeñito no quieres olvidar?", image:"" },
+  { day:5, type:"coupon", icon:"🎟️", title:"Cupón: cita sorpresa", teaser:"Una salida planeada por mí", body:"Este cupón se puede canjear por una cita sorpresa organizada con cariño. Tú solo tienes que elegir el día y dejarte llevar.", coupon:"CITA SORPRESA" },
+  { day:6, type:"quote", icon:"✨", title:"Una frase para ti", teaser:"Para guardar en el bolsillo", body:"No necesito que todos los días sean extraordinarios. Me basta con que, incluso en los días normales, sigamos encontrando motivos para estar juntos." },
+  { day:7, type:"memory", icon:"🗓️", title:"Nuestro primer...", teaser:"Completa este recuerdo", body:"Completa este espacio con uno de nuestros primeros momentos: nuestra primera salida, nuestro primer abrazo especial o ese primer instante en que pensaste «esto es bonito».", image:"" },
+  { day:8, type:"coupon", icon:"🍿", title:"Cupón: noche de películas", teaser:"Tú eliges qué vemos", body:"Una noche de películas o series, snacks elegidos entre los dos y cero prisas. Válido cualquier día del año.", coupon:"NOCHE DE PELÍCULAS" },
+  { day:9, type:"letter", icon:"❤️", title:"Lo que admiro de ti", teaser:"Tres cosas y muchas más", body:"1. ______________________________\n2. ______________________________\n3. ______________________________\n\nEdita esta lista con esas cosas tuyas que admiro y que quizá no te digo lo suficiente." },
+  { day:10, type:"memory", icon:"📸", title:"Una foto que me encanta", teaser:"Tu sonrisa merece un espacio", body:"Agrega aquí una foto tuya que me encante y cuéntale por qué la elegiste.", image:"" },
+  { day:11, type:"coupon", icon:"🧺", title:"Cupón: picnic juntos", teaser:"Una tarde sin reloj", body:"Un picnic preparado entre los dos: algo rico, una mantita y tiempo para platicar. Canjeable durante el año.", coupon:"PICNIC JUNTOS" },
+  { day:12, type:"music", icon:"🎧", title:"La banda sonora", teaser:"Otra canción de nosotros", body:"Agrega una canción que te recuerde a una etapa, una broma o un momento que hayamos vivido.", link:"" },
+  { day:13, type:"memory", icon:"🗺️", title:"Un lugar nuestro", teaser:"Un sitio con historia", body:"Escribe el nombre de un lugar que tenga un significado especial para nosotros. Puedes agregar una foto o un mapa.", image:"" },
+  { day:14, type:"coupon", icon:"🍳", title:"Cupón: desayuno especial", teaser:"La cocina corre por mi cuenta", body:"Un desayuno preparado por mí, con tus antojos favoritos. Tú eliges la fecha; yo me encargo del resto.", coupon:"DESAYUNO ESPECIAL" },
+  { day:15, type:"letter", icon:"🫶", title:"Gracias por...", teaser:"Una lista sin final", body:"Gracias por ______________________________.\nGracias por hacerme reír cuando __________________.\nGracias por acompañarme en ____________________.\n\nCompleta estas líneas con tus propias palabras." },
+  { day:16, type:"coupon", icon:"🎮", title:"Cupón: tarde de juegos", teaser:" revancha pendiente", body:"Una tarde de videojuegos, juegos de mesa o maquinitas. Se vale competir, reírse y pedir revancha.", coupon:"TARDE DE JUEGOS" },
+  { day:17, type:"memory", icon:"💬", title:"Un mensaje guardado", teaser:"Palabras que quiero conservar", body:"Pega aquí una captura de una conversación bonita o copia ese mensaje que todavía te hace sonreír.", image:"" },
+  { day:18, type:"quote", icon:"🌙", title:"Mi lugar favorito", teaser:"No es un lugar en el mapa", body:"Mi lugar favorito no siempre es un sitio. Muchas veces es ese ratito en el que estamos juntos y todo se siente un poquito más tranquilo." },
+  { day:19, type:"coupon", icon:"📵", title:"Cupón: cita sin celulares", teaser:"Solo tú y yo", body:"Una cita para dejar los teléfonos a un lado y dedicarnos tiempo de verdad. Válida cualquier día del año.", coupon:"CITA SIN CELULARES" },
+  { day:20, type:"memory", icon:"🎞️", title:"Nuestro pequeño montaje", teaser:"Fotos, videos y momentos", body:"Agrega aquí un enlace a un álbum o video con algunos de nuestros momentos favoritos.", link:"" },
+  { day:21, type:"coupon", icon:"🎲", title:"Cupón: tú eliges el plan", teaser:"Hoy la decisión es tuya", body:"Tú eliges qué hacemos, qué comemos y a dónde vamos. Yo pongo las ganas de compartirlo contigo.", coupon:"TÚ ELIGES EL PLAN" },
+  { day:22, type:"letter", icon:"💗", title:"Lo que sueño contigo", teaser:"Un futuro de pequeñas cosas", body:"Escribe aquí algo que te gustaría vivir conmigo: un viaje, una tradición, una casa llena de plantas o simplemente muchos domingos juntos." },
+  { day:23, type:"coupon", icon:"🤗", title:"Cupón: abrazo ilimitado", teaser:"Sin fecha de caducidad", body:"Canjeable cuando necesites un abrazo largo, una pausa o un recordatorio de que aquí estoy.", coupon:"ABRAZO ILIMITADO" },
+  { day:24, type:"memory", icon:"🎄", title:"Esta Navidad", teaser:"Un recuerdo que empieza hoy", body:"Agrega una foto de esta Navidad y escribe qué deseas recordar de este día cuando lo miremos dentro de unos años.", image:"" },
+  { day:25, type:"final", icon:"💞", title:"Mi regalo favorito eres tú", teaser:"Y todavía nos quedan días", body:"Este calendario termina aquí, pero lo nuestro sigue. Gracias por ser parte de mis días, de mis planes y de tantos recuerdos que todavía no existen.\n\nTe amaré eternamente… para siempre." }
+];
+
+// No se abre una fecha futura. Los días anteriores permanecen disponibles.
+const today = new Date();
+const todayKey = new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime();
+const startKey = new Date(YEAR, 11, 1).getTime();
+const unlockedThrough = today.getFullYear() < YEAR ? 0 :
+  today.getFullYear() > YEAR ? 25 :
+  (today.getMonth() === 11 ? Math.min(25, today.getDate()) : (today.getMonth() > 11 ? 25 : 0));
+
+const storageKey = "25-dias-contigo-used-coupons-v1";
+let usedCoupons = {};
+try { usedCoupons = JSON.parse(localStorage.getItem(storageKey) || "{}"); } catch(e) { usedCoupons = {}; }
+
+const calendar = document.getElementById("calendar");
+const modal = document.getElementById("modal");
+const modalTitle = document.getElementById("modalTitle");
+const modalKicker = document.getElementById("modalKicker");
+const modalBody = document.getElementById("modalBody");
+const modalExtra = document.getElementById("modalExtra");
+const modalAction = document.getElementById("modalAction");
+
+function renderCalendar(){
+  calendar.innerHTML = "";
+  surprises.forEach(item => {
+    const unlocked = item.day <= unlockedThrough;
+    const button = document.createElement("button");
+    button.className = "day" + (unlocked ? " opened" : "") + (item.type === "coupon" ? " coupon" : "");
+    button.disabled = !unlocked;
+    button.setAttribute("aria-label", unlocked ? `Abrir día ${item.day}: ${item.title}` : `Día ${item.day}, todavía cerrado`);
+    button.innerHTML = `<span class="number">DÍA ${String(item.day).padStart(2,"0")}</span>
+      <span class="symbol">${unlocked ? item.icon : "✦"}</span>
+      <span class="teaser">${unlocked ? item.teaser : "Una sorpresa te espera"}</span>
+      <span class="lock">${unlocked ? (item.type === "coupon" && usedCoupons[item.day] ? "✓" : "♡") : "🔒"}</span>`;
+    button.addEventListener("click", () => openDay(item));
+    calendar.appendChild(button);
+  });
+  updateProgress();
+}
+function updateProgress(){
+  const count = surprises.filter(x => x.day <= unlockedThrough).length;
+  document.getElementById("progressText").textContent = `${count} / 25`;
+  document.getElementById("progressBar").style.width = `${count/25*100}%`;
+}
+function dateLabel(day){
+  return new Intl.DateTimeFormat("es-MX",{day:"numeric",month:"long"}).format(new Date(YEAR,11,day)).toUpperCase();
+}
+function openDay(item){
+  modalKicker.textContent = `DÍA ${String(item.day).padStart(2,"0")} · ${dateLabel(item.day)}`;
+  modalTitle.textContent = item.title;
+  modalBody.textContent = item.body;
+  modalExtra.innerHTML = "";
+  modalAction.innerHTML = "";
+  if(item.image){
+    const img = document.createElement("img");
+    img.className = "memory-photo"; img.src = item.image; img.alt = item.imageAlt || "Recuerdo";
+    img.onerror = () => { img.replaceWith(makePlaceholder("No se pudo cargar la imagen. Revisa el enlace en el código.")); };
+    modalExtra.appendChild(img);
+  } else if(["memory","final"].includes(item.type)){
+    modalExtra.appendChild(makePlaceholder("📷 Aquí puedes agregar una foto. Edita el campo image de este día en el código."));
+  }
+  if(item.link){
+    const a = document.createElement("a"); a.className="action"; a.href=item.link; a.target="_blank"; a.rel="noopener";
+    a.textContent = item.type === "song" || item.type === "music" ? "Escuchar nuestra canción ↗" : "Abrir nuestro recuerdo ↗";
+    modalAction.appendChild(a);
+  } else if(item.type === "song" || item.type === "music"){
+    modalExtra.appendChild(makePlaceholder("🎵 Pega un enlace de Spotify o YouTube en el campo link de este día."));
+  }
+  if(item.type === "coupon"){
+    const stamp = document.createElement("div"); stamp.className="coupon-stamp"; stamp.textContent = usedCoupons[item.day] ? "Cupón canjeado" : "Cupón válido durante el año";
+    modalExtra.appendChild(stamp);
+    const btn = document.createElement("button"); btn.className="action";
+    btn.textContent = usedCoupons[item.day] ? "Ya fue canjeado ✓" : "Marcar como canjeado";
+    btn.disabled = !!usedCoupons[item.day];
+    btn.addEventListener("click", () => {
+      usedCoupons[item.day] = true;
+      localStorage.setItem(storageKey, JSON.stringify(usedCoupons));
+      renderCalendar(); openDay(item);
+    });
+    modalAction.appendChild(btn);
+    const small = document.createElement("p"); small.className="smallprint";
+    small.textContent="El estado del cupón se guarda en este navegador y dispositivo.";
+    modalExtra.appendChild(small);
+  }
+  modal.classList.add("show");
+}
+function makePlaceholder(text){
+  const div=document.createElement("div");div.className="placeholder";div.textContent=text;return div;
+}
+function closeModal(){modal.classList.remove("show")}
+document.getElementById("closeModal").addEventListener("click",closeModal);
+modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+renderCalendar();
+</script>
+</body>
+</html>
